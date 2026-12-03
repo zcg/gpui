@@ -1,0 +1,59 @@
+name: Check docs
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "crates/**"
+      - "Cargo.*"
+      - "rust-toolchain.toml"
+      - ".github/workflows/check_docs.yml"
+      - ".github/workflows/deploy_docs.yml"
+      - ".github/actions/build-docs/**"
+
+permissions:
+  contents: read
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test docs metadata tooling
+        run: cargo test --manifest-path docs/docs_preprocessor/Cargo.toml --locked
+      - uses: ./.github/actions/build-docs
+      - name: Check formatting
+        working-directory: docs
+        run: npx --yes prettier@3.5.0 --check src/
+
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for the GPUI workspace
+        id: workspace
+        shell: bash
+        run: |
+          if [[ -f Cargo.toml ]]; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::Skipping docs example build until the GPUI workspace is imported.'
+          fi
+      - name: Install GPUI system dependencies
+        if: steps.workspace.outputs.available == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake clang libfontconfig-dev libssl-dev libvulkan1 \
+            libwayland-dev libx11-xcb-dev libxkbcommon-dev libxkbcommon-x11-dev
+      - name: Build framework examples used in the book
+        if: steps.workspace.outputs.available == 'true'
+        run: >
+          cargo build --manifest-path crates/gpui/Cargo.toml
+          --example hello_world --example ownership_post --example input
+          --example data_table --example a11y --example testing
+      - name: Run the testing guide example
+        if: steps.workspace.outputs.available == 'true'
+        run: cargo test --manifest-path crates/gpui/Cargo.toml --example testing --features test-support
