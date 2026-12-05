@@ -9,13 +9,13 @@ description = "Documentation for GPUI, a GPU-accelerated UI framework for Rust."
 create-missing = false
 
 [preprocessor.gpui-metadata]
-command = "cargo run --quiet --locked --manifest-path docs/docs_preprocessor/Cargo.toml -- preprocess"
+command = "mdbook-gpui-html preprocess"
 renderers = ["gpui-html"]
 before = ["links"]
 
 [output.gpui-html]
 # mdBook runs renderers from the output directory (docs/book).
-command = "cargo run --quiet --locked --manifest-path ../docs_preprocessor/Cargo.toml -- postprocess"
+command = "mdbook-gpui-html postprocess"
 site-url = "/docs/"
 curly-quotes = true
 no-section-label = true

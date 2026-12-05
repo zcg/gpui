@@ -22,11 +22,16 @@ cd my-app
 
 ### From crates.io {#from-crates-io}
 
-Add both crates to `my-app`:
+Add both snapshot packages to `my-app`:
 
 ```sh
-cargo add gpui gpui_platform --features gpui_platform/font-kit,gpui_platform/wayland,gpui_platform/x11
+cargo add gpui-pre gpui-pre-platform --features gpui-pre-platform/font-kit,gpui-pre-platform/wayland,gpui-pre-platform/x11
 ```
+
+The `gpui-pre` and `gpui-pre-platform` packages are current snapshots of GPUI.
+The older `gpui` package on crates.io stops at 0.2.2. Both snapshot packages
+expose the same library names, so your Rust code still uses `gpui` and
+`gpui_platform`.
 
 `gpui` provides the UI types. `gpui_platform` connects them to your OS.
 `font-kit` renders text on macOS; `wayland` and `x11` let the app open windows
@@ -39,8 +44,8 @@ To use a local copy of GPUI instead, place the `gpui` checkout alongside
 
 ```toml
 [dependencies]
-gpui = { path = "../gpui/crates/gpui" }
-gpui_platform = { path = "../gpui/crates/gpui_platform", features = ["font-kit", "wayland", "x11"] }
+gpui = { package = "gpui-pre", version = "0.3.15", path = "../gpui/crates/gpui" }
+gpui_platform = { package = "gpui-pre-platform", version = "0.3.15", path = "../gpui/crates/gpui_platform", features = ["font-kit", "wayland", "x11"] }
 ```
 
 ## 3. Write `main.rs` {#write-main}

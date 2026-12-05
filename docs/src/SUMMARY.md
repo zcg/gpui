@@ -35,7 +35,7 @@
 
 # Reference
 
-<!-- [API Docs](https://docs.rs/gpui) is in the book header because mdBook treats
+<!-- [API Docs](https://docs.rs/gpui-pre) is in the book header because mdBook treats
      SUMMARY links as local chapter files. -->
 
 - [Versioning and Releases](./reference/versioning.md)

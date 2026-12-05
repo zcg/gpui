@@ -7,12 +7,12 @@ description: Fix common GPUI build, windowing, and text rendering problems.
 
 ## Text takes up space but doesn't appear on macOS {#missing-macos-glyphs}
 
-Enable `font-kit` on `gpui_platform` in your `Cargo.toml`, then rerun your app.
+Enable `font-kit` on `gpui-pre-platform` in your `Cargo.toml`, then rerun your app.
 Without it, the fallback text system lays out text but doesn't draw glyphs.
 
 ## No window appears on Linux {#no-linux-window}
 
-1. Enable the [`gpui_platform` feature](./platforms/linux.md#gpui-platform-features)
+1. Enable the [`gpui-pre-platform` feature](./platforms/linux.md#gpui-platform-features)
    for your desktop session.
 2. Install the [Linux system packages](./platforms/linux.md#system-dependencies)
    for that backend.

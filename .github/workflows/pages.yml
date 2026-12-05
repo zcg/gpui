@@ -1,0 +1,53 @@
+name: Deploy documentation to GitHub Pages
+
+on:
+  push:
+    branches: [release-docs]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: peaceiris/actions-mdbook@ee69d230fe19748b7abf22df32acaa93833fad08
+        with:
+          mdbook-version: 0.4.37
+
+      - name: Build the documentation tooling
+        run: |
+          cargo build --locked \
+            --manifest-path docs/docs_preprocessor/Cargo.toml \
+            --bin mdbook-gpui-html
+
+      - name: Build both language editions
+        run: |
+          cargo run --locked \
+            --manifest-path docs/docs_preprocessor/Cargo.toml \
+            --bin gpui-docs -- build --base-path "/${{ github.event.repository.name }}/"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: target/gpui-docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

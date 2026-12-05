@@ -42,9 +42,9 @@ SDK version you build with is not a minimum runtime version.
    result is under your Visual Studio or Build Tools installation, not a Git or
    MSYS folder. These steps don't cover the GNU toolchain.
 
-## `gpui_platform` features {#gpui-platform-features}
+## `gpui-pre-platform` features {#gpui-platform-features}
 
-Use `gpui_platform` without extra features for Win32 windows, Direct3D 11
+Use `gpui-pre-platform` without extra features for Win32 windows, Direct3D 11
 graphics, and DirectWrite text. `font-kit` has no effect on Windows.
 
 ## Platform notes {#platform-notes}

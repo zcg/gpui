@@ -1,0 +1,27 @@
+[book]
+authors = ["The GPUI Team"]
+language = "zh"
+src = "../src/zh"
+title = "GPUI 文档"
+description = "GPUI 中文文档：用于 Rust 的 GPU 加速 UI 框架。"
+
+[build]
+create-missing = false
+
+[preprocessor.gpui-metadata]
+command = "mdbook-gpui-html preprocess"
+renderers = ["gpui-html"]
+before = ["links"]
+
+[output.gpui-html]
+# mdBook runs renderers from the output directory (docs/book).
+command = "mdbook-gpui-html postprocess"
+site-url = "/docs/zh/"
+curly-quotes = true
+no-section-label = true
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/zed-industries/gpui"
+edit-url-template = "https://github.com/zed-industries/gpui/edit/main/docs/{path}"
+
+[output.gpui-html.playground]
+runnable = false

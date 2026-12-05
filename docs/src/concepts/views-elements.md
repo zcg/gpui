@@ -66,7 +66,7 @@ an `.on_click(...)` handler, give the `div` an `.id(...)` first. Call
 ## When to write a custom `Element` {#custom-element}
 
 Start with built-in elements and `RenderOnce` components. Implement
-[`Element`](https://docs.rs/gpui/latest/gpui/trait.Element.html) when you need to
+[`Element`](https://docs.rs/gpui-pre/latest/gpui/trait.Element.html) when you need to
 control layout, prepaint, or paint in a way those builders don't support.
 `TextElement` shapes and paints the field's text and draws the selection and
 cursor.

@@ -28,20 +28,22 @@ rustup default stable
 
 ## Add the crates {#add-the-crates}
 
-From your project folder, add both crates with the desktop platform features:
+From your project folder, add both snapshot packages with the desktop platform
+features. `gpui-pre` and `gpui-pre-platform` track current GPUI, while the older
+`gpui` crate on crates.io stops at 0.2.2.
 
 ```sh
-cargo add gpui gpui_platform --features gpui_platform/font-kit,gpui_platform/wayland,gpui_platform/x11
+cargo add gpui-pre gpui-pre-platform --features gpui-pre-platform/font-kit,gpui-pre-platform/wayland,gpui-pre-platform/x11
 ```
 
 Use `gpui_platform::application()` in a standalone app to select the native
 backend for your OS. If you're writing a library that leaves app startup to the
-caller, depend on `gpui` alone for the app, window, and UI APIs.
+caller, depend on `gpui-pre` alone for the app, window, and UI APIs.
 
 To use a local copy of GPUI instead, follow the
 [source checkout instructions](./quick-start.md#from-source).
 
-## `gpui_platform` features {#platform-features}
+## `gpui-pre-platform` features {#platform-features}
 
 If you target one OS, enable only the features you need:
 

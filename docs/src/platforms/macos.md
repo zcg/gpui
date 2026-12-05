@@ -41,13 +41,13 @@ doesn't establish the minimum macOS version for a standalone GPUI release.
    xcrun --sdk macosx --find metallib
    ```
 
-## `gpui_platform` features {#gpui-platform-features}
+## `gpui-pre-platform` features {#gpui-platform-features}
 
-Enable `font-kit` on `gpui_platform` to draw text.
+Enable `font-kit` on `gpui-pre-platform` to draw text.
 
 ## Platform notes {#platform-notes}
 
-Enable `runtime_shaders` on `gpui_platform` to compile shaders when the renderer
+Enable `runtime_shaders` on `gpui-pre-platform` to compile shaders when the renderer
 starts instead of using `metal` and `metallib` at build time. You still need a
 working macOS build toolchain and Metal at runtime.
 

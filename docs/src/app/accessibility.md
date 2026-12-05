@@ -120,7 +120,7 @@ stays predictable when the UI changes.
 
 [AccessKit]: https://accesskit.dev/
 [a11y-example]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/a11y.rs
-[`ElementId`]: https://docs.rs/gpui/latest/gpui/enum.ElementId.html
-[`GlobalElementId`]: https://docs.rs/gpui/latest/gpui/struct.GlobalElementId.html
-[gpui-action]: https://docs.rs/gpui/latest/gpui/trait.Action.html
-[click]: https://docs.rs/gpui/latest/gpui/trait.StatefulInteractiveElement.html#method.on_click
+[`ElementId`]: https://docs.rs/gpui-pre/latest/gpui/enum.ElementId.html
+[`GlobalElementId`]: https://docs.rs/gpui-pre/latest/gpui/struct.GlobalElementId.html
+[gpui-action]: https://docs.rs/gpui-pre/latest/gpui/trait.Action.html
+[click]: https://docs.rs/gpui-pre/latest/gpui/trait.StatefulInteractiveElement.html#method.on_click

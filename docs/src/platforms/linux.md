@@ -46,9 +46,9 @@ sudo pacman -Syu --needed gcc pkgconf fontconfig \
   wayland libxkbcommon libxcb libxkbcommon-x11 vulkan-icd-loader
 ```
 
-## `gpui_platform` features {#gpui-platform-features}
+## `gpui-pre-platform` features {#gpui-platform-features}
 
-Enable at least one of these `gpui_platform` features in `Cargo.toml` to open a
+Enable at least one of these `gpui-pre-platform` features in `Cargo.toml` to open a
 window. Neither is enabled by default.
 
 - `wayland` connects to a Wayland compositor.

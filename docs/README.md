@@ -1,18 +1,55 @@
 # GPUI docs
 
-## Preview the book
+The book is published in English and Simplified Chinese. English sources live
+in `src/`; Chinese sources live in `src/zh/`. Each edition has its own
+`book.toml`, and `gpui-docs` builds both into one site.
+
+## Build the bilingual site
 
 From the repository root, install [mdBook](https://rust-lang.github.io/mdBook/)
-and open the preview. The book runs its metadata tooling directly with Cargo:
+and build the renderer once:
 
 ```sh
 cargo install mdbook --version 0.4.37 --locked
-mdbook serve docs --open
+cargo build --manifest-path docs/docs_preprocessor/Cargo.toml --bin mdbook-gpui-html
+cargo run --manifest-path docs/docs_preprocessor/Cargo.toml --bin gpui-docs -- build
 ```
 
-If you edit a Rust example, save the chapter that includes it to refresh the
-preview. Cargo recompiles the preprocessor and renderer on the next book build
-if their source has changed.
+The site is written to `target/gpui-docs/`:
+
+- `target/gpui-docs/index.html` opens the language picker.
+- `target/gpui-docs/en/` is the English book.
+- `target/gpui-docs/zh/` is the Chinese book.
+
+Use `--open` to open the picker in a browser, or start a local preview server:
+
+```sh
+cargo run --manifest-path docs/docs_preprocessor/Cargo.toml --bin gpui-docs -- serve
+```
+
+The server listens on http://127.0.0.1:3000/ and rebuilds both editions when it
+starts. Restart it after editing a chapter.
+
+## Preview one edition
+
+To work on a single language, use mdBook directly:
+
+```sh
+mdbook serve docs --open
+mdbook serve docs/zh --open
+```
+
+Each edition keeps its own output directory, so the two previews don't overwrite
+each other.
+
+## Check translations
+
+`gpui-docs check` verifies that every English chapter has a Chinese counterpart,
+that all `{{#include}}` paths resolve, and that local Markdown links exist:
+
+```sh
+cargo run --manifest-path docs/docs_preprocessor/Cargo.toml --bin gpui-docs -- check
+```
 
 ## Check a chapter
 
@@ -27,6 +64,12 @@ npx --yes prettier@3.5.0 --check src/
 
 Check the build log for include errors. mdBook 0.4.37 can report one even when
 it exits successfully.
+
+Chinese chapters use the same formatting rules in `src/zh/`:
+
+```sh
+npx --yes prettier@3.5.0 --check src/zh/
+```
 
 ## Page metadata
 
@@ -63,8 +106,9 @@ lists the packages it installs on Ubuntu.
 ## Add a chapter
 
 See the [writing guide](AGENTS.md) before adding a chapter. Add pages to
-[`src/SUMMARY.md`](src/SUMMARY.md) with paths relative to that file. A missing
-chapter file is a build error; mdBook doesn't generate it for you.
+[`src/SUMMARY.md`](src/SUMMARY.md) and the translation to
+[`src/zh/SUMMARY.md`](src/zh/SUMMARY.md) with paths relative to each file. A
+missing chapter file is a build error; mdBook doesn't generate it for you.
 
 Before publishing the first standalone release, complete the
 [launch checks](../status.md#before-launch), including installation on clean machines.
