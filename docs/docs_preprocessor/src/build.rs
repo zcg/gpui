@@ -83,6 +83,10 @@ fn build(open: bool, base_path: &str) -> Result<()> {
 
     inject_language_switchers(&site, base_path)?;
     rewrite_asset_urls(&site, base_path)?;
+    // GitHub Pages runs Jekyll by default; opt out so underscore files and
+    // directories are served as-is.
+    fs::write(site.join(".nojekyll"), b"")
+        .with_context(|| "writing .nojekyll")?;
     write_launcher(&site)?;
     println!("==> site: {}", site.join("index.html").display());
     println!("    base path: {base_path}");
@@ -309,8 +313,10 @@ fn inject_switcher(
     if !header.is_match(&html) {
         bail!("{}: could not find the mdBook page header", path.display());
     }
+    // Insert the switcher as the first child of the page container. Keeping it
+    // inside `.page` leaves mdBook's own layout wrappers untouched.
     html = header
-        .replace(&html, format!("{style}{link}$1"))
+        .replace(&html, format!("$1{style}{link}"))
         .to_string();
     let body_end = html
         .rfind("</body>")
