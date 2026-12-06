@@ -104,4 +104,4 @@ SEED=7 ITERATIONS=1 cargo test --manifest-path crates/gpui/Cargo.toml \
 `$env:ITERATIONS = "1"` 设置这些变量。
 
 [test-macro]: https://docs.rs/gpui-pre/latest/gpui/attr.test.html
-[testing-example]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs
+[testing-example]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs

@@ -70,4 +70,4 @@ cargo run --manifest-path crates/gpui/Cargo.toml --example testing
 GPUI 在等待期间无法处理输入或绘制。有关使用测试时钟驱动同一计时器的信息，
 请参阅[测试中的执行器计时器](./testing.md#use-executor-timers)。
 
-[testing]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs
+[testing]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs

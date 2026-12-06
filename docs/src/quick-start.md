@@ -110,7 +110,7 @@ fn main() {
   fills the window and centers a styled text child.
 
 This program adapts GPUI's
-[`hello_world.rs`](https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/hello_world.rs)
+[`hello_world.rs`](https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/hello_world.rs)
 example for a standalone desktop app.
 
 ## 4. Run it {#run-it}
@@ -123,7 +123,7 @@ A window opens with “Hello, World!” centered on a gray background. Close the
 window to stop the app. If it doesn't open, see
 [Troubleshooting](./troubleshooting.md).
 
-![The example window shows “Hello, World!” centered on a gray background.](./assets/quick-start.png)
+![The example window shows “Hello, World!” centered on a gray background.](/assets/quick-start.png)
 
 ## 5. Make it interactive {#make-it-interactive}
 
@@ -224,5 +224,5 @@ handler access to the counter so it can change `count` and call `cx.notify()` to
 redraw the view.
 
 This program adapts the click counter from
-[`testing.rs`](https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs)
+[`testing.rs`](https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs)
 without its keyboard shortcuts, asynchronous loading, or test setup.

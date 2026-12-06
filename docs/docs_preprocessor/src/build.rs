@@ -82,6 +82,7 @@ fn build(open: bool, base_path: &str) -> Result<()> {
     }
 
     inject_language_switchers(&site, base_path)?;
+    rewrite_asset_urls(&site, base_path)?;
     write_launcher(&site)?;
     println!("==> site: {}", site.join("index.html").display());
     println!("    base path: {base_path}");
@@ -172,12 +173,27 @@ fn copy_assets(source: &Path, destination: &Path, language: &str) -> Result<()> 
                 {
                     continue;
                 }
-                let source_file = page.parent().unwrap_or(&source).join(target);
+                // Absolute `/assets/...` links are relative to the book source
+                // root; other links are relative to the chapter directory.
+                let book_root = if source.ends_with("zh") {
+                    source.parent().unwrap_or(&source)
+                } else {
+                    &source
+                };
+                let source_file = if let Some(root_relative) = target.strip_prefix('/') {
+                    book_root.join(root_relative)
+                } else {
+                    page.parent().unwrap_or(&source).join(target)
+                };
                 if !source_file.is_file() {
                     continue;
                 }
-                // Resolve `../assets/foo.png` to `assets/foo.png` in the output.
-                let normalized = normalize_relative(Path::new(target));
+                // Keep assets at the same path under the book root.
+                let normalized = if let Some(root_relative) = target.strip_prefix('/') {
+                    PathBuf::from(root_relative)
+                } else {
+                    normalize_relative(Path::new(target))
+                };
                 let target = destination.join(normalized);
                 if let Some(parent) = target.parent() {
                     fs::create_dir_all(parent)
@@ -207,6 +223,24 @@ fn normalize_relative(path: &Path) -> PathBuf {
         }
     }
     normalized
+}
+
+
+fn rewrite_asset_urls(site: &Path, base_path: &str) -> Result<()> {
+    let marker = "src=\"/assets/";
+    let replacement = format!("src=\"{base_path}assets/");
+    let mut pages = Vec::new();
+    collect_html(site, &mut pages)?;
+    for page in pages {
+        let html = fs::read_to_string(&page)
+            .with_context(|| format!("reading {}", page.display()))?;
+        if html.contains(marker) {
+            let html = html.replace(marker, &replacement);
+            fs::write(&page, html)
+                .with_context(|| format!("writing {}", page.display()))?;
+        }
+    }
+    Ok(())
 }
 
 fn inject_language_switchers(site: &Path, base_path: &str) -> Result<()> {
@@ -447,7 +481,18 @@ fn check(root: &Path) -> Result<()> {
                     {
                         continue;
                     }
-                    let target = base.join(target);
+                    let target = if let Some(root_relative) = target.strip_prefix('/') {
+                        // Absolute links resolve against the book source root;
+                        // for the Chinese book that is the English source root.
+                        let book_root = if root.ends_with("zh") {
+                            root.parent().unwrap_or(root)
+                        } else {
+                            root
+                        };
+                        book_root.join(root_relative)
+                    } else {
+                        base.join(target)
+                    };
                     if !target.is_file() {
                         errors.push(format!(
                             "{}:{}: link target {link} does not exist",

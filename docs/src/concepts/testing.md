@@ -114,4 +114,4 @@ In PowerShell, set the variables with `$env:SEED = "7"` and
 `$env:ITERATIONS = "1"` before running the Cargo command.
 
 [test-macro]: https://docs.rs/gpui-pre/latest/gpui/attr.test.html
-[testing-example]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs
+[testing-example]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs

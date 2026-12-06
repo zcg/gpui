@@ -64,5 +64,5 @@ GPUI 正在绘制的窗口，以及该实体的 `Context<T>`。`TextInput` 将�
 [`Element`](https://docs.rs/gpui-pre/latest/gpui/trait.Element.html)。`TextElement`
 负责塑造并绘制输入框中的文本，还负责绘制选区和光标。
 
-[input]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/input.rs
-[data-table]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/data_table.rs
+[input]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/input.rs
+[data-table]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/data_table.rs

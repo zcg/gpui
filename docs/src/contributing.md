@@ -8,18 +8,18 @@ description: Report a problem and preview a change to the GPUI book.
 Report bugs in the [GPUI issue tracker](https://github.com/zed-industries/gpui/issues).
 Include the steps to reproduce the bug, what you expected, and what happened.
 To propose a framework change, follow the
-[contribution guide](https://github.com/zed-industries/gpui/blob/main/CONTRIBUTING.md).
+[contribution guide](https://github.com/zcg/gpui/blob/release-docs/CONTRIBUTING.md).
 
 ## Change the book {#change-the-book}
 
 Read the
-[writing guide](https://github.com/zed-industries/gpui/blob/main/docs/AGENTS.md)
+[writing guide](https://github.com/zcg/gpui/blob/release-docs/docs/AGENTS.md)
 before editing a chapter in `docs/src/`. Chapters draw on the framework examples
 in `crates/gpui/examples/`. Edit the Quick Start's two standalone programs
 directly in `docs/src/quick-start.md`.
 
 Follow the
-[docs setup instructions](https://github.com/zed-industries/gpui/blob/main/docs/README.md),
+[docs setup instructions](https://github.com/zcg/gpui/blob/release-docs/docs/README.md),
 then preview your changes from the repository root:
 
 ```sh

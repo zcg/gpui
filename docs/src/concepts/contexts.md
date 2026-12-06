@@ -66,4 +66,4 @@ the callback, `window` is the borrowed `Window` and `cx` is the root view's
 {{#include ../../../crates/gpui/examples/input.rs:814:819}}
 ```
 
-[input]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/input.rs
+[input]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/input.rs

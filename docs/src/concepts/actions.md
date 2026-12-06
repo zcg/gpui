@@ -93,5 +93,5 @@ immediately to a specific rendered element without changing focus, use
 dispatches `Increment` to the counter's focus handle. Neither method looks up
 a key binding or requires a matching key context.
 
-[input]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/input.rs
-[testing]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs
+[input]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/input.rs
+[testing]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs

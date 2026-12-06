@@ -85,5 +85,5 @@ element 传递。随后动作会通过 `.on_action(...)` 处理函数向根节�
 会将 `Increment` 派发到计数器的焦点句柄。这两种方法都不会查找按键绑定，
 也不要求匹配的按键上下文。
 
-[input]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/input.rs
-[testing]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs
+[input]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/input.rs
+[testing]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs

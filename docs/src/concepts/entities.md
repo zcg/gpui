@@ -75,5 +75,5 @@ example detaches it instead. For a subscription you want to unregister when
 its owner drops, store the handle in a field, as the
 [testing example][testing] does with `_subscription`.
 
-[ownership]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/ownership_post.rs
-[testing]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs
+[ownership]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/ownership_post.rs
+[testing]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs

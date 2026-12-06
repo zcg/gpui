@@ -62,4 +62,4 @@ description: "选择所需的上下文来访问 GPUI 状态和服务。"
 {{#include ../../../../crates/gpui/examples/input.rs:814:819}}
 ```
 
-[input]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/input.rs
+[input]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/input.rs

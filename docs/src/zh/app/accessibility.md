@@ -9,7 +9,7 @@ description: 让 GPUI 控件可与屏幕阅读器和其他辅助工具配合使�
 
 这些 API 覆盖程序化无障碍。此外，你还应提供易于阅读的对比度、可调整的文本大小、减弱动态效果和键盘导航。
 
-从仓库根目录运行[无障碍示例](https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/a11y.rs)：
+从仓库根目录运行[无障碍示例](https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/a11y.rs)：
 
 ```sh
 cargo run --manifest-path crates/gpui/Cargo.toml --example a11y

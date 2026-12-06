@@ -69,5 +69,5 @@ description: "使用 GPUI 实体存储、共享和观察状态。"
 被释放时自动注销订阅，请像[测试示例][testing]处理 `_subscription` 那样，
 把句柄存储在字段中。
 
-[ownership]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/ownership_post.rs
-[testing]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs
+[ownership]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/ownership_post.rs
+[testing]: https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs

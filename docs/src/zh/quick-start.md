@@ -108,7 +108,7 @@ fn main() {
   并让一个设置了样式的文本子元素居中。
 
 该程序改编自 GPUI 的
-[`hello_world.rs`](https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/hello_world.rs)
+[`hello_world.rs`](https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/hello_world.rs)
 示例，用于独立桌面应用。
 
 ## 4. 运行 {#run-it}
@@ -120,7 +120,7 @@ cargo run
 窗口会打开，显示在灰色背景上居中的“Hello, World!”。关闭窗口即可停止应用。
 如果窗口无法打开，请参阅[故障排查](./troubleshooting.md)。
 
-![示例窗口在灰色背景上居中显示“Hello, World!”。](../assets/quick-start.png)
+![示例窗口在灰色背景上居中显示“Hello, World!”。](/assets/quick-start.png)
 
 ## 5. 使其可交互 {#make-it-interactive}
 
@@ -219,5 +219,5 @@ ID，因此可以处理点击。`cx.listener` 让处理函数能够访问计数�
 并调用 `cx.notify()` 重绘 view。
 
 该程序改编自
-[`testing.rs`](https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/testing.rs)
+[`testing.rs`](https://github.com/zcg/gpui/blob/release-docs/crates/gpui/examples/testing.rs)
 中的点击计数器，去掉了键盘快捷键、异步加载和测试设置。

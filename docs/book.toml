@@ -20,8 +20,8 @@ site-url = "/docs/"
 curly-quotes = true
 no-section-label = true
 preferred-dark-theme = "navy"
-git-repository-url = "https://github.com/zed-industries/gpui"
-edit-url-template = "https://github.com/zed-industries/gpui/edit/main/docs/{path}"
+git-repository-url = "https://github.com/zcg/gpui"
+edit-url-template = "https://github.com/zcg/gpui/edit/release-docs/docs/{path}"
 
 [output.gpui-html.playground]
 runnable = false
