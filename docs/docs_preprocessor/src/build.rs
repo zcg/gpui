@@ -87,6 +87,7 @@ fn build(open: bool, base_path: &str) -> Result<()> {
         build_language(&root, &site, language, base_path)?;
     }
 
+    fix_chinese_asset_urls(&site)?;
     inject_language_switchers(&site, base_path)?;
     // GitHub Pages runs Jekyll by default; opt out so underscore files and
     // directories are served as-is.
@@ -188,7 +189,8 @@ fn copy_assets(source: &Path, destination: &Path, language: &str) -> Result<()> 
                 if !source_file.is_file() {
                     continue;
                 }
-                let target = destination.join(normalize_relative(Path::new(target)));
+                let normalized = normalize_relative(Path::new(target));
+                let target = destination.join(normalized);
                 if let Some(parent) = target.parent() {
                     fs::create_dir_all(parent)
                         .with_context(|| format!("creating {}", parent.display()))?;
@@ -227,6 +229,24 @@ fn normalize_relative(path: &Path) -> PathBuf {
     normalized
 }
 
+
+fn fix_chinese_asset_urls(site: &Path) -> Result<()> {
+    // Chinese chapters sit one level deeper than English ones, but their image
+    // links may point at the shared assets directory. Strip the leading `../`
+    // so they resolve under /zh/ on GitHub Pages.
+    let chinese = site.join("zh");
+    let mut pages = Vec::new();
+    collect_html(&chinese, &mut pages)?;
+    for page in pages {
+        let html = fs::read_to_string(&page)
+            .with_context(|| format!("reading {}", page.display()))?;
+        if html.contains("\"../assets/") {
+            let html = html.replace("\"../assets/", "\"assets/");
+            fs::write(&page, html).with_context(|| format!("writing {}", page.display()))?;
+        }
+    }
+    Ok(())
+}
 
 fn inject_language_switchers(site: &Path, base_path: &str) -> Result<()> {
     let english = site.join("en");
