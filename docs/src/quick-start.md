@@ -123,7 +123,7 @@ A window opens with “Hello, World!” centered on a gray background. Close the
 window to stop the app. If it doesn't open, see
 [Troubleshooting](./troubleshooting.md).
 
-![The example window shows “Hello, World!” centered on a gray background.](/assets/quick-start.png)
+![The example window shows “Hello, World!” centered on a gray background.](./assets/quick-start.png)
 
 ## 5. Make it interactive {#make-it-interactive}
 

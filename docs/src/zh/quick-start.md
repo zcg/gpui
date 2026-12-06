@@ -120,7 +120,7 @@ cargo run
 窗口会打开，显示在灰色背景上居中的“Hello, World!”。关闭窗口即可停止应用。
 如果窗口无法打开，请参阅[故障排查](./troubleshooting.md)。
 
-![示例窗口在灰色背景上居中显示“Hello, World!”。](/assets/quick-start.png)
+![示例窗口在灰色背景上居中显示“Hello, World!”。](../assets/quick-start.png)
 
 ## 5. 使其可交互 {#make-it-interactive}
 
